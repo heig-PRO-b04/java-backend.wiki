@@ -19,7 +19,7 @@ Demandent une authentification de modérateur.
 On error, a HTTP code of 403 will be returned.
 ```json
 {
-    "message"   : "You are not authorized.",
+    "message"   : "You are not authorized."
 }
 ```
 ### Success
