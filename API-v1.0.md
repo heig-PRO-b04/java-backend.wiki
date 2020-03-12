@@ -29,8 +29,47 @@ On error, a HTTP code of 403 will be returned.
     "token"   : "ab5j20dk"
 }
 ```
-## Create a new answer to a poll
-Only moderators can do this, so you need to send the token.
+## Create a new question to a poll
+Only moderators can do this.
+
+### Request
+URL should be of the form `/api/mod/nbMod/poll/nbPoll/question`
+
+`POST : /api/mod/567/poll/123/question`
+```json
+{
+    "token"         : "ab5j20dk",
+    "title"         : "Hello world",
+    "details"       : "Commentaire",
+    "visibility"    : true,
+    "answersMin"    : 1,
+    "answersMax"    : 42
+}
+```
+Attributs `visibility`, `answersMin` and `answersMax` are __optionnal__.
+
+### Failure
+Correct HTTP error code.
+```json
+{
+    "message" : "An error occured and this is a specific error msg"
+}
+```
+### Success
+```json
+{
+    "idModerator"   : 567,
+    "idPoll"        : 123,
+    "idQuestion"    : 789,
+    "title"         : "Hello world",
+    "details"       : "Commentaire",
+    "visibility"    : true,
+    "answersMin"    : 1,
+    "answersMax"    : 42
+}
+```
+## Create a new answer to a question
+Only moderators can do this.
 
 ### Request
 URL should be of the form `/api/mod/nbMod/poll/nbPoll/question/nbQuestion`
