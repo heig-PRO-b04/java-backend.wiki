@@ -2,17 +2,30 @@
 
 + Utilisation des codes de réponse standard HTTP.
 
+## Demande d'authentification
 Demandent une authentification de modérateur.
+
+### Request
+`POST: /api/auth/`
 
 ```json
 {
-    "token" : "12345",
+    "username" : "guy-laurent",
+    "password" : "1234",
 }
 ```
 
+### Error
+On error, a HTTP code of 403 will be returned.
 ```json
 {
-    "message"   : "Something something wrong.",
+    "message"   : "You are not authorized.",
+}
+```
+### Success
+```json
+{
+    "token"   : "ab5j20dk"
 }
 ```
 
